@@ -10,7 +10,7 @@ down_revision = None
 
 def upgrade():
     connection = op.get_bind()
-    sql = Path(__file__).with_name("baseline.sql").read_text()
+    sql = Path(__file__).with_name("baseline.sql").read_text(encoding="utf-8")
     connection.exec_driver_sql(sql)
 
 
