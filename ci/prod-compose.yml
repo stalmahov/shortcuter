@@ -3,7 +3,11 @@ services:
     image: ${PROD_APP_IMAGE:?Set the tested backend image digest}
     ports: !reset []
   postgres:
+    # The existing PROD data volume was initialized on PostgreSQL 16.
+    image: postgres:16-alpine
     ports: !reset []
+    volumes: !override
+      - pgdata:/var/lib/postgresql/data
   frontend:
     build:
       target: production

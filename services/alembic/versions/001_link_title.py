@@ -10,7 +10,7 @@ down_revision = "000"
 
 def upgrade():
     sql = Path(__file__).resolve().parents[2] / "migrations/V001__add_link_title.sql"
-    op.get_bind().exec_driver_sql(sql.read_text())
+    op.get_bind().exec_driver_sql(sql.read_text(encoding="utf-8"))
 
 
 def downgrade():

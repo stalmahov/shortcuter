@@ -4,11 +4,11 @@ cd "$(dirname "$0")/.."
 mkdir -p reports/static
 case "${1:-}" in
   bandit)
-    image=python:3.11-slim
+    image=python:3.15-slim
     command='python -m pip install -q -r ci/requirements-static.txt >&2 && bash ci/bandit.sh'
     ;;
   gitleaks)
-    image=ghcr.io/gitleaks/gitleaks:v8.30.0
+    image=ghcr.io/gitleaks/gitleaks:v8.30.1
     command='sh ci/gitleaks.sh'
     ;;
   *) echo 'Usage: bash ci/container-scan.sh bandit|gitleaks' >&2; exit 2 ;;
