@@ -5,7 +5,7 @@ import logging
 from fastapi import APIRouter, Depends, Response
 from fastapi.routing import APIRoute
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel
+from pydantic import BaseModel, StrictBool
 from sqlalchemy import case, delete, func, select, update
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -68,7 +68,7 @@ class AdminUser(User):
 
 
 class BlockRequest(BaseModel):
-    is_blocked: bool
+    is_blocked: StrictBool
 
 
 @router.post("/api/admin/users/{user_id}/block", response_model=AdminUser)
