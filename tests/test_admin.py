@@ -110,10 +110,13 @@ def test_blocked_admin_cannot_manage_users(client, admin):
     assert response.json()["error"]["code"] == "USER_BLOCKED"
 
 
-def test_block_requires_boolean(client, admin):
-    response = client.post("/api/admin/users/1/block", headers=admin,
-                           json={"is_blocked": "invalid"})
+@pytest.mark.parametrize("value", ["false", 0])
+def test_block_requires_boolean(client, admin, value):
+    make_user(client)
+    response = client.post("/api/admin/users/2/block", headers=admin,
+                           json={"is_blocked": value})
     assert response.status_code == 400
+    assert response.json()["error"]["code"] == "BAD_REQUEST"
 
 
 def test_admin_lists_and_deletes_guest_and_owned_links(client, admin):
