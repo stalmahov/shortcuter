@@ -4,6 +4,7 @@
 services:
   app:
     image: 0huhnak0/shortcuter-app
+    build: .
     ports:
       - "8000:8000"
     env_file:
@@ -12,13 +13,13 @@ services:
       - postgres
 
   postgres:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     ports:
       # 5433: на хосте 5432 занят локальным postgres.exe, не конфликтуем
       - "5433:5432" # локальная разработка и тесты без докера внутри
     volumes:
       - ./services/db:/docker-entrypoint-initdb.d
-      - pgdata:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql
     env_file:
       - .env
   frontend:
@@ -34,7 +35,7 @@ services:
       - HOST=0.0.0.0
     depends_on:
       - app
-    command: sh -c "npm install && npm run dev"
+    command: sh -c "npm ci && npm run dev"
 
 volumes:
   pgdata:
