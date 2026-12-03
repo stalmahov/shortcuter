@@ -13,11 +13,13 @@ if [ "${1:-}" = --tree ] || [ "${1:-}" = --tree-baseline ]; then
   fi
   if [ "${1:-}" = --tree-baseline ]; then
     report=$(mktemp)
-    trap 'rm -f "$report"' EXIT
+    errors=$(mktemp)
+    trap 'rm -f "$report" "$errors"' EXIT
     set +e
-    squawk --pg-version=16.0 --assume-in-transaction --reporter=gcc "${files[@]}" > "$report"
+    squawk --pg-version=16.0 --assume-in-transaction --reporter=gcc "${files[@]}" > "$report" 2> "$errors"
     result=$?
     set -e
+    if [ -s "$errors" ]; then cat "$errors" >&2; echo "Squawk wrote to stderr; failing closed" >&2; exit 2; fi
     python3 ci/sql-baseline.py "$report" "$result" ci/sql-baseline.txt
   else
     squawk --pg-version=18.0 --assume-in-transaction --reporter=gcc "${files[@]}"
