@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [ "${1:-}" = --tree ]; then
+if [ "${1:-}" = --tree ] || [ "${1:-}" = --tree-baseline ]; then
   files=()
   while IFS= read -r -d '' file; do
     files+=("$file")
@@ -11,7 +11,19 @@ if [ "${1:-}" = --tree ]; then
     echo 'No tracked SQL files in this checkout' >&2
     exit 2
   fi
-  squawk --pg-version=18.0 --assume-in-transaction --reporter=gcc "${files[@]}"
+  if [ "${1:-}" = --tree-baseline ]; then
+    report=$(mktemp)
+    errors=$(mktemp)
+    trap 'rm -f "$report" "$errors"' EXIT
+    set +e
+    squawk --pg-version=16.0 --assume-in-transaction --reporter=gcc "${files[@]}" > "$report" 2> "$errors"
+    result=$?
+    set -e
+    if [ -s "$errors" ]; then cat "$errors" >&2; echo "Squawk wrote to stderr; failing closed" >&2; exit 2; fi
+    python3 ci/sql-baseline.py "$report" "$result" ci/sql-baseline.txt
+  else
+    squawk --pg-version=18.0 --assume-in-transaction --reporter=gcc "${files[@]}"
+  fi
   exit
 fi
 

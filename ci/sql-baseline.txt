@@ -1,0 +1,20 @@
+# Existing Squawk 2.74.0 findings; kept visible until the schema is safely migrated.
+services/alembic/versions/baseline.sql:14:16: warning: prefer-bigint-over-int using 32-bit integer fields can result in hitting the max `int` limit
+services/alembic/versions/baseline.sql:14:16: warning: prefer-identity serial types make schema, dependency, and permission management difficult
+services/alembic/versions/baseline.sql:22:0: warning: require-lock-timeout missing `set lock_timeout` before potentially slow operations
+services/alembic/versions/baseline.sql:22:0: warning: require-statement-timeout missing `set statement_timeout` before potentially slow operations
+services/alembic/versions/baseline.sql:23:13: warning: prefer-bigint-over-int using 32-bit integer fields can result in hitting the max `int` limit
+services/alembic/versions/baseline.sql:23:13: warning: prefer-identity serial types make schema, dependency, and permission management difficult
+services/alembic/versions/baseline.sql:26:13: warning: prefer-bigint-over-int using 32-bit integer fields can result in hitting the max `int` limit
+services/db/schema.sql:14:16: warning: prefer-bigint-over-int using 32-bit integer fields can result in hitting the max `int` limit
+services/db/schema.sql:14:16: warning: prefer-identity serial types make schema, dependency, and permission management difficult
+services/db/schema.sql:23:0: warning: require-lock-timeout missing `set lock_timeout` before potentially slow operations
+services/db/schema.sql:23:0: warning: require-statement-timeout missing `set statement_timeout` before potentially slow operations
+services/db/schema.sql:24:13: warning: prefer-bigint-over-int using 32-bit integer fields can result in hitting the max `int` limit
+services/db/schema.sql:24:13: warning: prefer-identity serial types make schema, dependency, and permission management difficult
+services/db/schema.sql:27:13: warning: prefer-bigint-over-int using 32-bit integer fields can result in hitting the max `int` limit
+services/schema/shortcuter.sql:24:0: warning: require-lock-timeout missing `set lock_timeout` before potentially slow operations
+services/schema/shortcuter.sql:24:0: warning: require-statement-timeout missing `set statement_timeout` before potentially slow operations
+services/schema/shortcuter.sql:43:7: warning: prefer-bigint-over-int using 32-bit integer fields can result in hitting the max `int` limit
+services/schema/shortcuter.sql:46:13: warning: prefer-bigint-over-int using 32-bit integer fields can result in hitting the max `int` limit
+services/schema/shortcuter.sql:77:7: warning: prefer-bigint-over-int using 32-bit integer fields can result in hitting the max `int` limit
